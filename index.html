@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="only light"/>
+<meta name="supported-color-schemes" content="light"/>
+<meta name="theme-color" content="#FFF6F2"/>
+<link rel="icon" href="data:,"/>
+<title>Dannalu Confeitaria — Cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root,html,body{color-scheme:only light !important}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+*{box-sizing:border-box}
+:root{
+  color-scheme:only light;
+  /* Identidade Dannalu: turquesa da marca + rosa da vitrine + verde-folha dos cantinhos + marrom café */
+  --bg:#FFF6F2; --bg2:#FDECEF; --card:#ffffff; --ink:#4E3B36; --muted:#8C7470;
+  --teal:#159A9C; --teal-dark:#0E7C7E; --teal-soft:#E2F2EC;
+  --pink:#E85D7A; --pink-dark:#C23352; --pink-soft:#FDE8EC; --pink-light:#F4A9BC;
+  --sage:#7FA96B; --sage-dark:#55793F; --sage-soft:#EAF2E2;
+  --gold:#C99A3C; --line:#F0D5CB; --price:#C23352;
+  --shadow:0 10px 30px rgba(140,74,84,.13);
+}
+html{scroll-behavior:smooth;background:#FFF6F2;color-scheme:only light}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:linear-gradient(180deg,var(--pink-soft) 0,var(--bg) 340px,var(--bg) 100%);color:var(--ink);line-height:1.6;overflow-x:clip}
+::selection{background:var(--pink-light);color:#4E3B36}
+a{color:var(--teal-dark)}
+.script{font-family:'Great Vibes',cursive;font-weight:400}
+.hand{font-family:'Caveat',cursive}
+
+/* header / logo — cantinhos com os ramos de folhas em aquarela da arte da sacola e do flyer da Dannalu */
+.top{position:relative;text-align:center;padding:28px 20px 10px;overflow:hidden;background:linear-gradient(180deg,var(--sage-soft) 0%,var(--teal-soft) 42%,var(--pink-soft) 82%,var(--bg) 100%)}
+.branch{position:absolute;pointer-events:none;opacity:.95}
+.branch.tl{top:0;left:0;width:225px}
+.branch.br{bottom:0;right:0;width:195px}
+@media(max-width:520px){.branch.tl{width:158px}.branch.br{width:132px}}
+.flourish{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--sage)}
+.flourish::before,.flourish::after{content:"";height:2px;width:52px;border-radius:99px}
+.flourish::before{background:linear-gradient(90deg,transparent,var(--sage))}
+.flourish::after{background:linear-gradient(90deg,var(--sage),transparent)}
+.handmark{width:54px;height:54px;margin:0 auto}
+.logo{font-family:'Great Vibes',cursive;font-size:68px;line-height:.9;color:#5B4440;margin:2px 0 0}
+.logo-sub{letter-spacing:.42em;font-size:12.5px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;margin-top:2px}
+.tagline{font-family:'Caveat',cursive;font-size:24px;color:var(--pink-dark);margin-top:6px}
+.loc{font-size:14.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.loc a{color:var(--muted)}
+
+/* ISCA — hook */
+.hook{margin:16px;padding:22px 20px 20px;border-radius:24px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 58%,var(--sage-dark) 135%);color:#fff;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hook::after{content:"";position:absolute;inset:auto -30px -55px auto;width:150px;height:150px;border-radius:50%;background:rgba(232,93,122,.38)}
+.hook::before{content:"";position:absolute;inset:-45px auto auto -35px;width:120px;height:120px;border-radius:50%;background:rgba(127,169,107,.35)}
+.hook .kicker{display:inline-block;background:#fff;color:var(--pink-dark);font-weight:900;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;position:relative;z-index:1}
+.hook h1{font-size:32px;line-height:1.08;margin:12px 0 8px;font-weight:900;position:relative;z-index:1}
+.hook h1 em{font-family:'Great Vibes',cursive;font-weight:400;font-size:41px;display:block;color:#FFE3EA}
+.hook p{margin:0 auto;max-width:34ch;font-size:16.5px;opacity:.96;position:relative;z-index:1}
+.hook-btn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--pink-dark);border:0;border-radius:999px;padding:13px 20px;font-weight:900;font-size:16.5px;cursor:pointer;min-height:48px;box-shadow:0 6px 16px rgba(0,0,0,.15);position:relative;z-index:1}
+.surprise{display:none;margin-top:14px;background:rgba(255,255,255,.16);border:1.5px dashed rgba(255,255,255,.7);border-radius:16px;padding:14px;font-size:15.5px;text-align:left}
+.surprise.show{display:block}
+.surprise strong{color:#FFE3EA}
+
+/* totem strip */
+.totem{margin:0 16px 8px;border:2px dashed var(--sage);background:var(--sage-soft);border-radius:18px;padding:14px 16px;text-align:center}
+.totem .big{font-family:'Caveat',cursive;font-size:26px;line-height:1.15;color:var(--ink)}
+.totem small{display:block;color:var(--muted);font-weight:700;margin-top:4px;font-size:14px}
+
+/* sticky nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 12px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:15px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:first-child{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 28px}
+h2.sec{font-family:'Great Vibes',cursive;font-size:43px;font-weight:400;color:var(--teal-dark);margin:30px 0 2px;line-height:1}
+main section:nth-of-type(even) h2.sec{color:var(--pink-dark)}
+.sec-sub{color:var(--muted);font-size:15px;font-weight:700;margin:0 0 14px}
+.upsell{font-family:'Caveat',cursive;font-size:21px;color:var(--pink);margin-top:10px}
+
+/* featured cards */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.feat{grid-template-columns:1fr 1fr;gap:10px}}
+.fcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #F3D3C8}
+.fcard img{width:100%;height:150px;object-fit:cover;display:block}
+.fcard .b{padding:12px 13px 14px}
+.fcard h3{margin:0;font-size:17px;line-height:1.25}
+.fcard p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.fcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:6px 8px}
+.price{color:var(--price);font-weight:900;font-size:17.5px}
+.ask{font-size:13.5px;font-weight:900;color:var(--sage-dark);background:var(--sage-soft);padding:7px 10px;border-radius:999px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.hero-card{grid-column:1/-1}
+.hero-card img{height:260px}
+.hero-card h3{font-size:21px}
+.fcard{position:relative}
+.realtag{position:absolute;top:10px;left:10px;z-index:2;background:var(--teal);color:#fff;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+
+/* fotos reais dentro das seções */
+.sec-photo{margin:0 0 14px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid #F3D3C8}
+.sec-photo img{width:100%;height:210px;object-fit:cover;display:block}
+.sec-photo figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(255,255,255,.93);color:#4E3B36;font-weight:800;font-size:14px;line-height:1.35;padding:7px 11px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.14)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.duo figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);position:relative;border:1px solid #F3D3C8;background:var(--card)}
+.duo img{width:100%;height:200px;object-fit:cover;display:block}
+.duo figcaption{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(255,255,255,.93);color:#4E3B36;font-weight:800;font-size:13.5px;line-height:1.3;padding:6px 9px;border-radius:12px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:var(--card);border:1px solid #F3D3C8}
+.gal figure.wide{grid-column:1/-1}
+.gal img{width:100%;height:175px;object-fit:cover;display:block}
+.gal .wide img{height:220px}
+.gal figure.wide.tall img{height:min(112vw,540px)}
+.gal figcaption{padding:9px 11px 11px;font-size:14.5px;font-weight:800;line-height:1.3}
+.gal figcaption span{display:block;font-weight:600;color:var(--muted);font-size:13.5px;margin-top:2px}
+.gal.festa{margin-bottom:4px}
+.gal.festa figure img{height:300px}
+.gal.festa .wide img{height:min(105vw,520px)}
+@media(max-width:520px){.gal.festa figure img{height:252px}.gal.festa .wide img{height:min(112vw,500px)}}
+
+/* menu list */
+.mlist{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px 12px;box-shadow:var(--shadow)}
+.mitem{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dotted var(--line)}
+.mitem:last-child{border-bottom:0}
+.mitem .n{font-weight:700;font-size:16px;line-height:1.4;min-width:0}
+.mitem .dots{flex:1 1 18px;min-width:18px;border-bottom:2px dotted var(--pink-light);transform:translateY(-3px);opacity:.75}
+.mitem .p{font-weight:900;color:var(--price);font-size:16px;white-space:nowrap}
+.badge{font-size:11.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:999px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.badge.hot{background:var(--pink);color:#fff}
+.badge.out{background:#8A7F82;color:#fff}
+.badge.new{background:var(--sage);color:#fff}
+.note{font-size:14px;color:var(--muted);font-style:italic;margin-top:8px}
+.combo{background:var(--sage-soft);border-radius:16px;padding:14px 16px;margin-top:12px;font-size:15.5px}
+.combo strong{color:var(--sage-dark)}
+
+/* videos */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.vids{grid-template-columns:1fr 1fr}}
+.vid{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.vid .play{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--teal));color:#fff;display:grid;place-items:center;font-size:16.5px;margin-bottom:8px;box-shadow:0 0 0 4px var(--sage-soft)}
+.vid strong{font-size:15.5px;display:block;line-height:1.3}
+.vid span{font-size:13.5px;color:var(--muted);font-weight:700}
+
+/* CTA */
+.cta{margin-top:28px;background:linear-gradient(135deg,#6B4A42 0%,#4E3B36 55%,#0E7C7E 140%);color:#fff;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:var(--shadow)}
+.cta h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:39px;margin:0 0 6px}
+.cta p{margin:0 0 16px;opacity:.9;font-size:16px}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font-weight:900;text-decoration:none;font-size:16.5px;padding:12px 16px;text-align:center;line-height:1.35}
+.btn-wa{background:#25D366;color:#08351B}
+.btn-ig{background:#fff;color:var(--ink)}
+footer{text-align:center;padding:22px 16px 10px;color:var(--muted);font-size:14px}
+footer .script{font-size:30px;color:var(--pink-dark);display:block}
+.divider{height:10px;margin:26px auto 0;width:150px;border-radius:99px;background:linear-gradient(90deg,var(--pink) 0 33%,var(--sage) 33% 66%,var(--teal) 66% 100%);opacity:.8}
+
+/* aquarelas da Giu — cantinhos delicados, sem competir com as fotos dos produtos */
+.sec-head{display:flex;align-items:flex-start;gap:14px}
+.sec-head .txt{flex:1;min-width:0}
+.aq-mini{flex:0 0 auto;width:96px;margin-top:26px;transform:rotate(2.5deg)}
+.aq-mini img{width:96px;height:76px;object-fit:cover;display:block;border-radius:12px;border:3px solid #fff;box-shadow:0 6px 16px rgba(140,74,84,.22);opacity:.94}
+.aq-mini figcaption{font-family:'Caveat',cursive;font-size:15.5px;font-weight:600;color:var(--muted);text-align:center;margin-top:3px;line-height:1.1;opacity:.85}
+.aq-cred-hand{font-family:'Caveat',cursive;font-size:16.5px;font-weight:600;letter-spacing:.01em}
+/* orquídea no fecho da página — sangria: passa da borda da tela dos dois lados, sem margem e sem esfumar nas laterais; 15% de transparência (opacity .85); só o topo e a base desvanecem de leve pra fundir com o fundo. Na pintura o buquê fica à esquerda do centro (a direita é folhagem), então a imagem vai 30% mais larga e deslocada pra esquerda (margin-left:-2% = 50% - 40% de 130%): o centro do buquê, que está a ~40% da largura da pintura, cai no meio da tela, com sangria dos dois lados */
+.final-orquidea{margin:34px 0 6px;padding:0;width:100vw;max-width:100vw;position:relative;left:50%;transform:translateX(-50%);overflow:hidden}
+.final-orquidea figure{margin:0;position:relative;line-height:0;overflow:hidden}
+.final-orquidea img{width:130%;max-width:none;margin-left:-2%;height:min(82vw,440px);object-fit:cover;object-position:50% 42%;display:block;opacity:.85;border:0;border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.final-orquidea figcaption{position:absolute;right:18px;bottom:8px;line-height:1.1;font-family:'Caveat',cursive;font-size:18.5px;font-weight:600;color:rgba(78,59,54,.68);text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+.cananeia{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px}
+.cananeia .txt{padding:0}
+.cananeia h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:37px;line-height:1;margin:0 0 6px;color:var(--teal-dark)}
+.cananeia p{margin:0;font-size:15.5px}
+.cananeia p+p{margin-top:8px}
+.cananeia .cred{font-size:13.5px;color:var(--muted);font-weight:700}
+@media(max-width:520px){.cananeia{flex-direction:row}.aq-mini{width:82px}.aq-mini img{width:82px;height:64px}}
+
+/* convite de abertura — meia página pra abrir a vontade */
+.convite{position:relative;overflow:hidden;margin-top:22px;background:linear-gradient(165deg,var(--card) 20%,var(--pink-soft) 135%);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 20px 20px;text-align:center}
+.convite h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:45px;line-height:1;margin:0 0 14px;color:var(--pink-dark)}
+.convite .row{display:block;max-width:58ch;margin:0 auto;text-align:center}
+.convite .txt{font-size:17px}
+/* aquarela da igreja — grande, logo após o texto do convite, com borda esfumaçada: as quatro bordas desvanecem suavemente e se fundem com o fundo do cartão, sem corte reto e sem borda branca */
+.rodape-aq{width:calc(100% + 40px);margin:24px -20px 18px;padding:0}
+.rodape-aq figure{margin:0;position:relative;line-height:0}
+.rodape-aq img{width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none;background:transparent;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect}
+.rodape-aq figcaption{position:absolute;right:16px;bottom:4px;line-height:1.1;font-family:'Caveat',cursive;font-size:18.5px;font-weight:600;color:rgba(78,59,54,.68);background:transparent;padding:0;letter-spacing:.01em;box-shadow:none;text-shadow:0 1px 8px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+@media(max-width:520px){.rodape-aq{width:calc(100% + 28px);margin:20px -14px 14px}}
+.convite .txt p{margin:0}
+.convite .txt p+p{margin-top:9px}
+.convite .cred{font-size:14px;color:var(--muted);font-weight:700}
+.convite .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.convite .chips a{text-decoration:none;font-weight:800;font-size:14.5px;color:var(--ink);background:var(--card);border:1.5px solid var(--pink-light);padding:8px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+@media(max-width:520px){.convite{padding:22px 14px 16px}.convite .txt{padding:16px 14px 14px;text-align:center}}
+
+/* logo da Dannalu na frente dos títulos + folhinhas da capa e aquarelinhas (colher, brigadeiro, bolo) bem sutis no canto de cada capítulo */
+.sec-top{display:flex;align-items:center;gap:11px;margin:30px 0 2px}
+.sec-top h2.sec{margin:0}
+.mini-logo{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);box-shadow:0 4px 10px rgba(140,74,84,.12);display:grid;place-items:center}
+.mini-logo img{width:27px;height:27px;display:block}
+.sprig{margin-left:auto;flex:0 0 auto;pointer-events:none;opacity:.55;width:64px;transform:rotate(3deg)}
+.sprig.flip{transform:scaleX(-1) rotate(3deg)}
+.sprig.thumb{width:52px;height:52px;object-fit:cover;border-radius:14px;border:2.5px solid #fff;box-shadow:0 5px 12px rgba(140,74,84,.18);opacity:.96;transform:rotate(2.5deg)}
+.sprig.spoon{width:76px;height:52px}
+@media(max-width:520px){.sprig{width:52px}.sprig.thumb{width:46px;height:46px}.sprig.spoon{width:64px;height:46px}.mini-logo{width:36px;height:36px}.mini-logo img{width:24px;height:24px}}
+
+/* fileirinha de ilustrações do flyer — bolo, brownie, brigadeiro e café, numa faixinha de papel */
+.flyer-row{display:flex;align-items:flex-end;justify-content:space-between;gap:4px;background:#FFFEFB;border:1px solid var(--line);border-radius:18px;padding:12px 16px 8px;margin-top:16px;box-shadow:0 6px 16px rgba(140,74,84,.10)}
+.flyer-row img{flex:1 1 0;min-width:0;height:88px;object-fit:contain;display:block}
+@media(max-width:520px){.flyer-row img{height:64px}.flyer-row{padding:10px 10px 6px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img class="branch tl" src="img/01-branch-tl.png" alt="" aria-hidden="true">
+  <img class="branch br" src="img/02-branch-br.png" alt="" aria-hidden="true">
+
+  <svg class="handmark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#159A9C" stroke-width="3.4" stroke-linecap="round"><path d="M18 30V14M26 30V10M34 30V10M42 30V15M48 24v10c0 12-7 20-16 20S16 46 16 34v-6"/><path d="M22 40c2.5 5 6 7.5 10 7.5S39.5 45 42 40"/></g><path d="M32 38.2c-1.6-2.2-5-1.2-5 1.3 0 2 2.6 3.6 5 5 2.4-1.4 5-3 5-5 0-2.5-3.4-3.5-5-1.3z" fill="#F28BA8"/></svg>
+  <div class="logo">dannalu</div>
+  <div class="logo-sub">Confeitaria</div>
+  <div class="tagline">Cheia de Amor e Sabor!</div>
+  <div class="loc">📍 Bem em frente à Praça Martim Afonso · Cananéia · <a href="https://www.instagram.com/dannaluconfeitaria" target="_blank" rel="noopener">@dannaluconfeitaria</a></div>
+  <div class="flourish" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 20 18"><path d="M10 16.5C4 12.5 1 9.3 1 5.9 1 3.2 3.1 1.2 5.7 1.2c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.6 0 4.7 2 4.7 4.7 0 3.4-3 6.6-9 10.6z" fill="#E85D7A"/></svg></div>
+</header>
+
+<!-- ISCA FORTE: motivo pra abrir, ler e pedir mais -->
+<section class="hook" aria-label="Destaque">
+  <span class="kicker">Você já está na mesa — aproveita</span>
+  <h1>Olha o que te espera na vitrine. <em>vem ver o que tem de bom hoje.</em></h1>
+  <p>Quem abre o cardápio pelo celular descobre primeiro os sabores do dia, as fatias que acabam cedo e o que combina com o seu café. Olha com calma — pedir mais um pedacinho faz parte.</p>
+  <button class="hook-btn" id="surpriseBtn" type="button">✨ Toque aqui antes de pedir</button>
+  <div class="surprise" id="surpriseBox">
+    <strong>Segredo de quem senta aqui:</strong> escolhe a fatia + um café e mostra esta tela no balcão ao pedir. Pergunta qual é a <strong>surpresa de hoje pra quem abriu o cardápio digital</strong> — ela muda e a gente confirma na hora, sem promessa furada. Vale a pena perguntar. 😉
+  </div>
+</section>
+
+<nav class="nav" aria-label="Categorias">
+  <a href="#desejo">❤️ Pra desejar</a>
+  <a href="#bolos">Bolos Fatias</a>
+  <a href="#tortas">Tortas</a>
+  <a href="#tacas">Taças &amp; Copos</a>
+  <a href="#brownies">Brownies</a>
+  <a href="#docinhos">Docinhos</a>
+  <a href="#cafes">Cafés</a>
+  <a href="#salgados">Salgados</a>
+  <a href="#bebidas">Sucos &amp; Bebidas</a>
+  <a href="#encomendas">Encomendas</a>
+  <a href="#videos">Vídeos</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- CONVITE — meia página de abertura -->
+  <section class="convite" aria-label="Convite">
+    <h2>Chega mais, senta aqui</h2>
+    <div class="row">
+      <div class="txt">
+        <p>Você abriu o cardápio e está descobrindo nossos melhores sabores do dia. Aproveita sem pressa: o que a Dannalu tem de mais gostoso sai da vitrine todo dia — a chocotorta de camadas, a banoffee cremosa, o brownie com sorvete ainda quentinho e um cafezinho pra acompanhar.</p>
+        <p>Se for a sua primeira vez, começa pela fatia do dia com um Capuccino. É o jeito mais feliz de conhecer a casa — e quase sempre termina com um brigadeiro de R$ 3 pra levar na mão.</p>
+        <p>A Dannalu é feita por gente daqui, cananeenses. Há muitos anos a gente produz doces aqui em Cananéia para os nossos clientes, sempre buscando a melhor qualidade — no sabor, no capricho e no jeito de receber quem chega.</p>
+        <p>Chega mais pertinho, você está na nossa loja, que fica bem em frente à praça. É a Praça Martim Afonso, bem no centro histórico de Cananéia — o primeiro povoado do Brasil. É esse cantinho aqui que todo dia a gente prepara com todo carinho para receber você.</p>
+      </div>
+    </div>
+    <div class="rodape-aq" aria-label="Aquarela da Igreja Matriz de Cananéia">
+      <figure>
+        <img src="img/03-aquarela-da-igreja-matriz-de.jpg" alt="Aquarela da Igreja Matriz de Cananéia no fim da tarde, com o céu em tons de azul, rosa e amarelo">
+        <figcaption>aquarela Giu Cubas</figcaption>
+      </figure>
+    </div>
+    <div class="flyer-row" aria-label="Ilustrações do flyer da Dannalu: fatia de bolo, brownie, brigadeiro e café">
+      <img loading="lazy" src="img/04-ilustracao-em-aquarela-de-uma.jpg" alt="Ilustração em aquarela de uma fatia de bolo de morango no pratinho">
+      <img loading="lazy" src="img/05-ilustracao-em-aquarela-de-dois.jpg" alt="Ilustração em aquarela de dois brownies empilhados">
+      <img loading="lazy" src="img/06-ilustracao-em-aquarela-de-um.jpg" alt="Ilustração em aquarela de um brigadeiro na forminha">
+      <img loading="lazy" src="img/07-ilustracao-em-aquarela-de-uma.jpg" alt="Ilustração em aquarela de uma xícara de café com latte art">
+    </div>
+    <div class="chips">
+      <a href="#tortas">Chocotorta · R$ 20</a>
+      <a href="#tortas">Banoffee · R$ 18</a>
+      <a href="#brownies">Brownie com sorvete · R$ 23</a>
+      <a href="#cafes">Capuccino · R$ 14</a>
+    </div>
+  </section>
+
+  <!-- DESEJO / MAIS VENDIDOS -->
+  <section id="desejo">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Pra abrir o apetite</h2><img loading="lazy" class="sprig" src="img/09-sprig.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Os que mais saem da vitrine — do jeitinho que chegam na mesa.</p>
+    <div class="feat">
+      <article class="fcard hero-card">
+        <img loading="lazy" src="img/10-fatia-de-chocotorta-da-dannalu.jpg" alt="Fatia de chocotorta da Dannalu bem de perto, com camadas de chocolate e doce de leite e raspas de chocolate por cima" style="object-position:50% 50%">
+        <div class="b">
+          <h3>Chocotorta 🍫</h3>
+          <p>Camadas de chocolate com doce de leite e raspas por cima, bem de pertinho pra ver cada camada. É a fatia que some rápido da vitrine.</p>
+          <div class="row"><span class="price">R$ 20,00 <small style="color:var(--muted);font-weight:700">/ fatia</small></span><a class="ask" href="#cafes">Combina com café ↓</a></div>
+          <div class="upsell">Já que abriu… pede junto um Capuccino (R$ 14) e fecha a mesa feliz.</div>
+        </div>
+      </article>
+
+      <article class="fcard">
+        <img loading="lazy" src="img/11-fatia-de-bolo-de-ninho.jpg" alt="Fatia de bolo de ninho com frutas vermelhas da Dannalu sendo cortada com o garfo, com a calda escorrendo no prato" style="object-position:50% 55%">
+        <div class="b"><h3>Ninho com Frutas Vermelhas</h3><p>Camadas fofinhas de ninho com frutas vermelhas, cortada com o garfo, com a caldinha escorrendo no prato.</p>
+        <div class="row"><span class="price">R$ 20,00</span></div></div>
+      </article>
+
+      <article class="fcard">
+        <img loading="lazy" src="img/12-torta-banoffee-inteira-da-dannalu.jpg" alt="Torta banoffee inteira da Dannalu com canela polvilhada, segurada em frente às samambaias da loja" style="object-position:50% 55%">
+        <div class="b"><h3>Banoffee</h3><p>Banana, doce de leite e chantilly, com canela por cima. Cremosa do começo ao fim.</p>
+        <div class="row"><span class="price">R$ 18,00</span><span class="badge hot">Mais pedida</span></div></div>
+      </article>
+
+      <article class="fcard">
+        <img loading="lazy" src="img/13-brownie-da-dannalu-com-duas.jpg" alt="Brownie da Dannalu com duas bolas de sorvete e calda de chocolate escorrendo">
+        <div class="b"><h3>Brownie com sorvete</h3><p>Brownie quentinho, duas bolas de sorvete e a calda escorrendo na sua frente.</p>
+        <div class="row"><span class="price">R$ 23,00</span></div></div>
+      </article>
+
+      <article class="fcard">
+        <img loading="lazy" src="img/14-taca-da-dannalu-coberta-de.jpg" alt="Taça da Dannalu coberta de morangos picados com creme e chocolate, com bola de sorvete no prato">
+        <div class="b"><h3>Taças</h3><p>Tem vários sabores pra você conferir — escolha a sua.</p>
+        <div class="row"><span class="price">a partir de R$ 50,00</span><span class="badge hot">Pra compartilhar</span></div></div>
+      </article>
+
+      <article class="fcard">
+        <img loading="lazy" src="img/15-xicara-de-chocolate-cremoso-da.jpg" alt="Xícara de chocolate cremoso da Dannalu com chantilly e borda de chocolate, com vasinho de flores ao fundo">
+        <div class="b"><h3>Chocolate cremoso da casa</h3><p>Com chantilly e borda de chocolate trabalhada à mão. O par perfeito de qualquer fatia.</p>
+        <div class="row"><span class="price">R$ 14,00</span></div></div>
+      </article>
+    </div>
+    <div class="combo">💡 <strong>Jeito Dannalu de pedir:</strong> fatia pra você + café pra acompanhar + um brigadeiro (R$ 3) pra levar na mão. Pouquinho a mais, diferença grande na mesa.</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BOLOS -->
+  <section id="bolos">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Bolos Fatias</h2><img loading="lazy" class="sprig flip" src="img/16-sprig-flip.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Todos por R$ 20,00 a fatia · *Consulte os sabores disponíveis hoje na vitrine</p>
+    <figure class="sec-photo">
+      <img loading="lazy" src="img/11-fatia-de-bolo-de-ninho.jpg" alt="Fatia de bolo de ninho com frutas vermelhas da Dannalu sendo cortada com o garfo, com a calda escorrendo no prato" style="object-position:50% 75%">
+      <figcaption>Ninho com frutas vermelhas — R$ 20,00 a fatia 🍰</figcaption>
+    </figure>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Ninho com Alpino <span class="badge hot">Queridinho</span></span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Mousse de Chocolate</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Ninho com Doce de Leite</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Doce de Leite com Nozes</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Ninho c/ Frutas Vermelhas</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Ninho com Morango</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+    </div>
+    <p class="note">Gostou de algum sabor? Todos os bolos aceitam encomenda inteira — veja <a href="#encomendas" style="font-weight:800">Pra encomendar e levar</a>.</p>
+  </section>
+
+  <!-- TORTAS -->
+  <section id="tortas">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Tortas</h2><img loading="lazy" class="sprig flip" src="img/09-sprig.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Fatias generosas · *Consulte os sabores disponíveis na vitrine</p>
+    <figure class="sec-photo">
+      <img loading="lazy" src="img/17-cheesecake-de-morango-inteiro-da.jpg" alt="Cheesecake de morango inteiro da Dannalu, já fatiado, com morangos frescos por cima" style="object-position:50% 45%">
+      <figcaption>Cheesecake de morango — R$ 20,00 a fatia</figcaption>
+    </figure>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Banoffee <span class="badge hot">Queridinha</span></span><span class="dots"></span><span class="p">R$ 18,00</span></div>
+      <div class="mitem"><span class="n">Chocotorta</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Holandesa</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Cheesecake</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Pudim</span><span class="dots"></span><span class="p">R$ 10,00</span></div>
+      <div class="mitem"><span class="n">Morangoffe</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+    </div>
+    <p class="note">Todas as tortas também aceitam encomenda inteira — veja <a href="#encomendas" style="font-weight:800">Pra encomendar e levar</a>.</p>
+  </section>
+
+  <!-- TAÇAS & COPOS -->
+  <section id="tacas">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Taças &amp; Copos</h2><img loading="lazy" class="sprig thumb spoon" src="img/18-sprig-thumb-spoon.jpg" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Taças sujas — escolha a sua abaixo e peça pra gente.</p>
+    <div class="duo">
+      <figure>
+        <img loading="lazy" src="img/19-taca-suja-da-dannalu.jpg" alt="Taça suja da Dannalu" style="object-position:50% 40%">
+        <figcaption>Taças de comer com os olhos</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="img/20-taca-suja-de-morango-da.jpg" alt="Taça suja de morango da Dannalu" style="object-position:50% 35%">
+        <figcaption>Taças de comer com os olhos</figcaption>
+      </figure>
+    </div>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Taça — Ninho com Alpino</span><span class="dots"></span><span class="p">R$ 50,00</span></div>
+      <div class="mitem"><span class="n">Taça — Ovomaltine</span><span class="dots"></span><span class="p">R$ 50,00</span></div>
+      <div class="mitem"><span class="n">Taça — Ninho com Morango</span><span class="dots"></span><span class="p">R$ 55,00</span></div>
+      <div class="mitem"><span class="n">Taça — Ninho Alpino e Morango</span><span class="dots"></span><span class="p">R$ 55,00</span></div>
+      <div class="mitem"><span class="n">Taça — Kit Kat com Morango</span><span class="dots"></span><span class="p">R$ 55,00</span></div>
+      <div class="mitem"><span class="n">Taça — Laka com Óreo</span><span class="dots"></span><span class="p">R$ 55,00</span></div>
+      <div class="mitem"><span class="n">Taça — Ferrero Rocher</span><span class="dots"></span><span class="p">R$ 55,00</span></div>
+      <div class="mitem"><span class="n">Adicional de Morango</span><span class="dots"></span><span class="p">R$ 5,00</span></div>
+      <div class="mitem"><span class="n">Copo da Felicidade</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Copo Brownie</span><span class="dots"></span><span class="p">R$ 22,90</span></div>
+    </div>
+    <p class="upsell">Taça é grande — perfeita pra dividir… ou não. A gente não julga. 💚</p>
+  </section>
+
+  <!-- BROWNIES E INCREMENTADOS — primeiro, os incrementados -->
+  <section id="brownies">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Brownies</h2><img loading="lazy" class="sprig" src="img/16-sprig-flip.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Os incrementados da casa — brownie com sorvete, calda, ganache e caramelo. Pra comer aqui, quentinho.</p>
+    <figure class="sec-photo">
+      <img loading="lazy" src="img/21-sobremesa-da-dannalu-com-picole.jpg" alt="Sobremesa da Dannalu com picolé de chocolate por cima e morangos frescos no prato" style="object-position:50% 45%">
+    </figure>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Brownie</span><span class="dots"></span><span class="p">R$ 9,00</span></div>
+      <div class="mitem"><span class="n">Brownie com Sorvete</span><span class="dots"></span><span class="p">R$ 23,00</span></div>
+      <div class="mitem"><span class="n">Brownie c/ Sorvete e Ganache</span><span class="dots"></span><span class="p">R$ 28,00</span></div>
+      <div class="mitem"><span class="n">Brownie c/ Caramelo Salgado</span><span class="dots"></span><span class="p">R$ 28,00</span></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- DOCINHOS SIMPLES — por último, os simples -->
+  <section id="docinhos">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Docinhos</h2><img loading="lazy" class="sprig thumb" src="img/06-ilustracao-em-aquarela-de-um.jpg" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Simples, direto da vitrine — o docinho de R$ 3 que ninguém recusa na hora de fechar o pedido.</p>
+    <figure class="sec-photo">
+      <img loading="lazy" src="img/22-close-dos-brigadeiros-da-dannalu.jpg" alt="Close dos brigadeiros da Dannalu em forminhas roxas: ninho com Nutella à esquerda e churros com doce de leite à direita" style="object-position:50% 58%">
+      <figcaption>Ninho com Nutella e churros 🍬</figcaption>
+    </figure>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Brigadeiro Tradicional</span><span class="dots"></span><span class="p">R$ 3,00</span></div>
+      <div class="mitem"><span class="n">Churros</span><span class="dots"></span><span class="p">R$ 3,00</span></div>
+      <div class="mitem"><span class="n">Ninho c/ Nutella</span><span class="dots"></span><span class="p">R$ 3,00</span></div>
+      <div class="mitem"><span class="n">Beijinho</span><span class="dots"></span><span class="p">R$ 3,00</span></div>
+      <div class="mitem"><span class="n">Camafeu</span><span class="dots"></span><span class="p">R$ 4,00</span></div>
+      <div class="mitem"><span class="n">Banana Passa · Damasco com Nozes</span><span class="dots"></span><span class="p">R$ 4,00</span></div>
+    </div>
+  </section>
+
+  <!-- CAFÉS -->
+  <section id="cafes">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Cafés</h2><img loading="lazy" class="sprig" src="img/09-sprig.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Fatia sem café é só meia felicidade — escolhe o seu.</p>
+    <figure class="sec-photo">
+      <img loading="lazy" src="img/23-caneca-de-cafe-gourmet-da.jpg" alt="Caneca de café gourmet da Dannalu com chantilly e calda, servida em prato turquesa estampado em frente às samambaias" style="object-position:50% 38%">
+      <figcaption>Café gourmet ☕ — R$ 30,00</figcaption>
+    </figure>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Expresso · Expresso Carioca</span><span class="dots"></span><span class="p">R$ 8,00</span></div>
+      <div class="mitem"><span class="n">Expresso Duplo</span><span class="dots"></span><span class="p">R$ 13,00</span></div>
+      <div class="mitem"><span class="n">Expresso com Leite · Café c/ Leite Solúvel</span><span class="dots"></span><span class="p">R$ 10,00</span></div>
+      <div class="mitem"><span class="n">Capuccino · Mocaccino · Achocolatado</span><span class="dots"></span><span class="p">R$ 14,00</span></div>
+      <div class="mitem"><span class="n">Chocolate Gelado</span><span class="dots"></span><span class="p">R$ 15,00</span></div>
+      <div class="mitem"><span class="n">Adicional de Leite</span><span class="dots"></span><span class="p">R$ 5,00</span></div>
+      <div class="mitem"><span class="n">Afogato <span class="badge new">Sobremesa c/ café</span></span><span class="dots"></span><span class="p">R$ 15,00</span></div>
+      <div class="mitem"><span class="n">Café Gourmet</span><span class="dots"></span><span class="p">R$ 30,00</span></div>
+      <div class="mitem"><span class="n">Frappé — Chocolate Belga · Ovomaltine</span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+      <div class="mitem"><span class="n">Frappé — Capuccino <span class="badge out">Esgotado</span></span><span class="dots"></span><span class="p">R$ 20,00</span></div>
+    </div>
+  </section>
+
+  <!-- SALGADOS -->
+  <section id="salgados">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Salgados</h2><img loading="lazy" class="sprig flip" src="img/16-sprig-flip.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Pra quem chegou com fome — depois a sobremesa, claro. E pra levar pra casa, tem torta salgada por encomenda.</p>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Coxinha com Requeijão · Salgados Assados</span><span class="dots"></span><span class="p">R$ 8,00</span></div>
+      <div class="mitem"><span class="n">Empadão de Frango</span><span class="dots"></span><span class="p">R$ 10,00</span></div>
+      <div class="mitem"><span class="n">Lanche Natural</span><span class="dots"></span><span class="p">R$ 11,00</span></div>
+      <div class="mitem"><span class="n">Mini Salgados (un.)</span><span class="dots"></span><span class="p">R$ 1,00</span></div>
+    </div>
+    <p class="note">Quer uma torta salgada inteira pra casa ou pra festa? Veja <a href="#encomendas" style="font-weight:800">Salgados pra encomendar</a> — frango, brócolis com bacon, palmito e alho-poró, por R$ 95,00.</p>
+  </section>
+
+  <!-- BEBIDAS -->
+  <section id="bebidas">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Sucos &amp; Bebidas</h2><img loading="lazy" class="sprig flip" src="img/09-sprig.png" alt="" aria-hidden="true"></div>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Suco de Açaí (puro ou c/ banana) · Laranja</span><span class="dots"></span><span class="p">R$ 13,00</span></div>
+      <div class="mitem"><span class="n">Suco de Maracujá · Frutas Vermelhas</span><span class="dots"></span><span class="p">R$ 12,00</span></div>
+      <div class="mitem"><span class="n">Suco de Abacaxi · Abacaxi c/ Hortelã</span><span class="dots"></span><span class="p">R$ 10,00</span></div>
+      <div class="mitem"><span class="n">Soda Italiana</span><span class="dots"></span><span class="p">R$ 13,00</span></div>
+      <div class="mitem"><span class="n">Refrigerante</span><span class="dots"></span><span class="p">R$ 8,00</span></div>
+      <div class="mitem"><span class="n">Água c/ Gás · Suco Dell Valle</span><span class="dots"></span><span class="p">R$ 6,00</span></div>
+      <div class="mitem"><span class="n">Água</span><span class="dots"></span><span class="p">R$ 5,00</span></div>
+      <div class="mitem"><span class="n">Coca Mini</span><span class="dots"></span><span class="p">R$ 4,00</span></div>
+    </div>
+    <p class="note">Preços do cardápio da loja — sabores e disponibilidade do dia, confirme na vitrine ou no balcão.</p>
+  </section>
+
+  <!-- ENCOMENDAS -->
+  <section id="encomendas">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Pra encomendar e levar</h2><img loading="lazy" class="sprig thumb" src="img/04-ilustracao-em-aquarela-de-uma.jpg" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Todos os bolos e tortas da vitrine aceitam encomenda inteira — e também os salgados e os bolos de festa, pra momentos especiais. Escolhe o sabor na lista abaixo; tamanhos e prazos, no Instagram e no WhatsApp.</p>
+    <div class="gal">
+      <figure class="wide tall">
+        <img loading="lazy" src="img/24-bolo-inteiro-de-chocolate-da.jpg" alt="Bolo inteiro de chocolate da Dannalu segurado na loja, com calda escorrendo, morangos frescos, brigadeiros e docinhos por cima" style="object-position:50% 58%">
+        <figcaption>Bolos e tortas inteiros<span>Todos os sabores da lista abaixo aceitam encomenda — é só escolher o seu.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;color:var(--pink-dark);margin:26px 0 2px;line-height:1">Bolos de festa, pra momentos especiais</h3>
+    <p class="sec-sub" style="margin-bottom:12px">Aniversário, comemoração em família, aquele dia que pede um bolo bonito no meio da mesa: esses são de encomenda, feitos pra ocasião. Conta pra gente a sua ideia, o tamanho e a data pelo WhatsApp ou pelo Instagram.</p>
+    <div class="gal festa">
+      <figure class="wide">
+        <img loading="lazy" src="img/25-bolo-de-festa-da-dannalu.jpg" alt="Bolo de festa da Dannalu branco, com calda vermelha de morango escorrendo pelas laterais e morangos frescos por cima e ao lado" style="object-position:50% 62%">
+        <figcaption>Pra festa, com a mesa cheia<span>Feito por encomenda, pra comemorar do seu jeito.</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="img/26-bolo-de-aniversario-da-dannalu.jpg" alt="Bolo de aniversário da Dannalu branco, com flores laranja e folhas verdes pintadas e escrito Feliz 34 no topo" style="object-position:50% 58%">
+        <figcaption>Aniversário<span>Pra celebrar mais um ano com quem você ama.</span></figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="img/27-bolo-de-festa-da-dannalu.jpg" alt="Bolo de festa da Dannalu branco, decorado com laços e fitas rosa e azul e coraçõezinhos" style="object-position:50% 55%">
+        <figcaption>Pra um momento bem especial<span>Encomenda com antecedência, do jeitinho da sua festa.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;color:var(--pink-dark);margin:22px 0 2px;line-height:1">Bolos pra encomendar</h3>
+    <p class="sec-sub" style="margin-bottom:12px">Bolo inteiro, pra levar pra casa ou pra festa. Valor conforme o tamanho — confirma com a gente no WhatsApp.</p>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Ninho com Frutas Vermelhas</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Ninho com Alpino</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Mousse de Chocolate</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Ninho com Doce de Leite</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Doce de Leite com Nozes</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Ninho com Morango</span><span class="dots"></span><span class="p">consultar</span></div>
+    </div>
+
+    <h3 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;color:var(--pink-dark);margin:22px 0 2px;line-height:1">Tortas pra encomendar</h3>
+    <p class="sec-sub" style="margin-bottom:12px">Também inteiras, pra levar. Valor conforme o tamanho — confirma com a gente no WhatsApp.</p>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Banoffee</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Chocotorta</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Holandesa</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Cheesecake</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Morangoffe</span><span class="dots"></span><span class="p">consultar</span></div>
+      <div class="mitem"><span class="n">Pudim</span><span class="dots"></span><span class="p">consultar</span></div>
+    </div>
+
+    <h3 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;color:var(--teal-dark);margin:22px 0 2px;line-height:1">Salgados pra encomendar</h3>
+    <p class="sec-sub" style="margin-bottom:12px">Não é só doce, não: a Dannalu também aceita encomenda de salgados — tortas salgadas pra sua mesa e pra sua festa.</p>
+    <div class="mlist">
+      <div class="mitem"><span class="n">Torta de Frango <span style="display:block;font-weight:600;color:var(--muted);font-size:14px">Frango, muito molho branco, requeijão e milho · aprox. 1.400 g</span></span><span class="dots"></span><span class="p">R$ 95,00</span></div>
+      <div class="mitem"><span class="n">Torta de Brócolis com Bacon <span style="display:block;font-weight:600;color:var(--muted);font-size:14px">Molho branco, decorada com brócolis e tomate cereja · aprox. 900 g</span></span><span class="dots"></span><span class="p">R$ 95,00</span></div>
+      <div class="mitem"><span class="n">Torta de Palmito <span style="display:block;font-weight:600;color:var(--muted);font-size:14px">Com molho branco · aprox. 900 g</span></span><span class="dots"></span><span class="p">R$ 95,00</span></div>
+      <div class="mitem"><span class="n">Torta de Alho-Poró <span style="display:block;font-weight:600;color:var(--muted);font-size:14px">Com molho branco · aprox. 900 g</span></span><span class="dots"></span><span class="p">R$ 95,00</span></div>
+    </div>
+    <p class="note">Validade de até 7 dias, conservando na geladeira. Encomende com antecedência pelo Instagram ou pelo WhatsApp (13) 98136-1849 — a gente confirma sabores, prazos e disponibilidade da agenda.</p>
+    <div class="combo">🧳 <strong>Pede pra viajar, que nós embalamos:</strong> vai levar o bolo, a torta ou os salgados pra outra cidade? Avisa na hora de encomendar que a gente embala tudo com capricho, pra chegar bonito e inteiro onde você for.</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VÍDEOS -->
+  <section id="videos">
+    <div class="sec-top"><span class="mini-logo"><img loading="lazy" src="img/08-imagem.svg" alt="" aria-hidden="true"></span><h2 class="sec">Vê com os olhos</h2><img loading="lazy" class="sprig" src="img/16-sprig-flip.png" alt="" aria-hidden="true"></div>
+    <p class="sec-sub">Vídeos da Dannalu no Instagram — abre, deseja, pede.</p>
+    <div class="vids">
+      <a class="vid" href="https://www.instagram.com/reel/DfzpPwCo6oP/" target="_blank" rel="noopener"><span class="play">▶</span><strong>A vitrine de doces</strong><span>Ver no Instagram →</span></a>
+      <a class="vid" href="https://www.instagram.com/reel/DfvJURwoguq/" target="_blank" rel="noopener"><span class="play">▶</span><strong>Bolo Nuvem</strong><span>Ver no Instagram →</span></a>
+      <a class="vid" href="https://www.instagram.com/reel/DT3GyQ3AFpP/" target="_blank" rel="noopener"><span class="play">▶</span><strong>Banoffee, holandesa e chocolate</strong><span>Ver no Instagram →</span></a>
+      <a class="vid" href="https://www.instagram.com/reel/DYX-iS6ound/" target="_blank" rel="noopener"><span class="play">▶</span><strong>Expresso saindo</strong><span>Ver no Instagram →</span></a>
+      <a class="vid" href="https://www.instagram.com/reel/DUgeD9YCbht/" target="_blank" rel="noopener"><span class="play">▶</span><strong>Sorvete na taça</strong><span>Ver no Instagram →</span></a>
+    </div>
+  </section>
+
+  <!-- CANANÉIA — a doceria fica bem em frente à praça -->
+  <section class="cananeia" aria-label="Cananéia">
+    <div class="txt">
+      <h2>Bem aqui, em Cananéia</h2>
+      <p>A Dannalu fica no coração do centro, bem em frente à Praça Martim Afonso. Daqui dá pra ver a Igreja Matriz, a praça e o movimento do centro acontecendo bem na nossa frente — é nesse cantinho de Cananéia que a gente recebe você todo dia.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Quer encomendar?</h2>
+    <p>Bolos, tortas e salgados pra encomendar — todos os bolos e tortas da vitrine aceitam encomenda. Chama no WhatsApp ou no Instagram que a gente te passa sabores, tamanhos e prazos do dia. Vai levar pra viagem? Pede pra viajar, que nós embalamos tudo com capricho pra você. E se você ainda tá na mesa: pede mais um pedacinho antes de ir. 💚</p>
+    <p>Segue a gente no Instagram <a href="https://www.instagram.com/dannaluconfeitaria" target="_blank" rel="noopener" style="color:#FFE3EA;font-weight:900;text-decoration:underline;text-underline-offset:3px">@dannaluconfeitaria</a> e, se postar foto do seu docinho, marca a gente por lá — ficaremos muito felizes!</p>
+    <div class="btns">
+      <a class="btn btn-wa" href="https://wa.me/message/V2NLAY5FGMKVJ1" target="_blank" rel="noopener">💬 Encomendar pelo WhatsApp — (13) 98136-1849</a>
+      <a class="btn btn-ig" href="https://www.instagram.com/dannaluconfeitaria" target="_blank" rel="noopener">📸 @dannaluconfeitaria — pedir / encomendar</a>
+    </div>
+  </section>
+
+  <!-- ORQUÍDEA — fecho da página, sangrando pelas bordas da tela, com 15% de transparência -->
+  <div class="final-orquidea" aria-label="Aquarela da orquídea da praia">
+    <figure>
+      <img loading="lazy" src="img/28-aquarela-da-orquidea-da-praia.jpg" alt="Aquarela da orquídea da praia, com flores laranja e amarelas entre folhas verdes">
+      <figcaption>aquarela Giu Cubas</figcaption>
+    </figure>
+  </div>
+
+</main>
+
+<footer>
+  <span class="script">dannalu</span>
+  Cheia de Amor e Sabor! · Bem em frente à Praça Martim Afonso, Cananéia<br>
+  <span style="font-size:13px">Cardápio digital — versão de teste. Fotos reais dos produtos da casa, feitas na loja.</span><br>
+  <span class="aq-cred-hand" style="display:inline-block;margin-top:6px;color:var(--muted)">aquarela Giu Cubas</span><br>
+  <span style="font-size:13px">design gráfico e aquarelas Giu Cubas, <a href="https://www.instagram.com/giu.cubas" target="_blank" rel="noopener" style="color:var(--teal-dark);font-weight:700">@giu.cubas</a></span>
+</footer>
+
+<script>
+document.getElementById('surpriseBtn').addEventListener('click', function(){
+  var box = document.getElementById('surpriseBox');
+  box.classList.toggle('show');
+  this.textContent = box.classList.contains('show') ? '💚 Agora é só pedir no balcão' : '✨ Toque aqui antes de pedir';
+});
+</script>
+</body>
+</html>
